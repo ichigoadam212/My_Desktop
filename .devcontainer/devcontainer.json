@@ -1,0 +1,22 @@
+{
+  "name": "Kali XFCE Desktop",
+  "build": {
+    "dockerfile": "../Dockerfile",
+    "context": ".."
+  },
+  "forwardPorts": [6080],
+  "portsAttributes": {
+    "6080": {
+      "label": "Kali XFCE desktop (noVNC)",
+      "onAutoForward": "openBrowser",
+      "visibility": "private"
+    }
+  },
+  "containerUser": "kali",
+  "remoteUser": "kali",
+  "containerEnv": {
+    "DISPLAY": ":1"
+  },
+  "overrideCommand": false,
+  "shutdownAction": "stopContainer"
+}
