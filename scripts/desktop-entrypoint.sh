@@ -8,7 +8,7 @@ exec /usr/local/bin/desktop-session
 EOF
 chmod 700 "$HOME/.vnc/xstartup"
 
-vncserver :1 \
+tigervncserver :1 \
   -localhost yes \
   -SecurityTypes None \
   -geometry "${VNC_GEOMETRY:-1440x900}" \
@@ -20,7 +20,7 @@ WEBSOCKIFY_PID=$!
 
 cleanup() {
   kill "$WEBSOCKIFY_PID" 2>/dev/null || true
-  vncserver -kill :1 >/dev/null 2>&1 || true
+  tigervncserver -kill :1 >/dev/null 2>&1 || true
 }
 trap cleanup EXIT INT TERM
 
